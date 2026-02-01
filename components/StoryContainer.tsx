@@ -108,21 +108,27 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
             tl.addLabel('scene5', 4);
             tl.to(sec5Ref.current, { opacity: 1, duration: 0.15, ease: enterEase }, 'scene5');
 
-            // True 3D Text Rotation with extruded shadow
-            tl.fromTo('.s5-big-3d',
-                { opacity: 0, scale: 0.5, rotateY: 45 },
-                { opacity: 1, scale: 1, rotateY: 0, duration: 0.3, ease: "back.out(1.2)" },
+            // 3D Text enters diagonally
+            tl.fromTo('.s5-big-3',
+                { x: -100, y: -100, opacity: 0 },
+                { x: 0, y: 0, opacity: 1, duration: 0.3, ease: enterEase },
                 'scene5');
 
-            // Image - Center with Mix Blend to hide white box
-            tl.fromTo('.s5-img',
-                { opacity: 0, y: 50, scale: 0.9 },
-                { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: enterEase },
-                'scene5+=0.15');
+            tl.fromTo('.s5-big-d',
+                { x: 100, y: 100, opacity: 0 },
+                { x: 0, y: 0, opacity: 1, duration: 0.3, ease: enterEase },
+                'scene5');
 
-            // Parallax Drift: Text rotates slowly for depth perception
-            tl.to('.s5-big-3d', { rotateY: -10, duration: 0.7, ease: driftEase }, 'scene5+=0.3');
-            tl.to('.s5-img', { y: -30, duration: 0.7, ease: driftEase }, 'scene5+=0.25');
+            // Image - Center
+            tl.fromTo('.s5-img',
+                { opacity: 0, scale: 0.8 },
+                { opacity: 1, scale: 1, duration: 0.25, ease: enterEase },
+                'scene5+=0.1');
+
+            // Parallax Drift: Diagonal movement
+            tl.to('.s5-big-3', { x: -40, y: -40, duration: 0.7, ease: driftEase }, 'scene5+=0.3');
+            tl.to('.s5-big-d', { x: 40, y: 40, duration: 0.7, ease: driftEase }, 'scene5+=0.3');
+            tl.to('.s5-img', { y: -30, rotateY: 5, duration: 0.7, ease: driftEase }, 'scene5+=0.25');
 
             tl.fromTo('.s5-dicho', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2 }, 'scene5+=0.4');
             tl.to(sec5Ref.current, { opacity: 0, duration: 0.15, ease: exitEase }, 'scene5+=0.85');
@@ -216,19 +222,24 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                     </div>
                 </div>
 
-                {/* === SCENE 5: 3D GIANT (Centered & Extruded) === */}
-                <div ref={sec5Ref} className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none">
-                    {/* Massive 3D Text Block */}
-                    <h2 className="s5-big-3d absolute font-display text-[45vw] text-[#3FAE9B] text-3d-effect leading-none z-0 opacity-20">
-                        3D
+                {/* === SCENE 5: 3D GIANT (Diagonal Composition) === */}
+                <div ref={sec5Ref} className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none overflow-hidden">
+                    {/* 3: Top Left */}
+                    <h2 className="s5-big-3 absolute top-[-5%] left-[-5%] font-display text-[60vw] text-[#3FAE9B] text-3d-effect leading-none opacity-20 z-0">
+                        3
                     </h2>
 
-                    {/* Character overlay with blending to remove white box */}
+                    {/* D: Bottom Right */}
+                    <h2 className="s5-big-d absolute bottom-[-5%] right-[-5%] font-display text-[60vw] text-[#3FAE9B] text-3d-effect leading-none opacity-20 z-0">
+                        D
+                    </h2>
+
+                    {/* Character overlay */}
                     <div className="relative z-10 flex flex-col items-center">
                         <img
                             src="/story/evo_4.png"
                             alt="3D"
-                            className="s5-img h-[55vh] object-contain drop-shadow-2xl mix-blend-multiply"
+                            className="s5-img h-[60vh] object-contain drop-shadow-2xl mix-blend-multiply"
                         />
                         <div className="s5-dicho mt-6 flex gap-8 text-[10px] uppercase tracking-widest text-gray-500">
                             <span>Animal & Human</span>
