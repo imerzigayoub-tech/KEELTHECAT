@@ -39,28 +39,24 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
             const container = containerRef.current;
             if (!container) return;
 
-            // Get all elements
             const allImages = [sketchRef.current, lifeRef.current, evo1Ref.current, evo2Ref.current, evo3Ref.current, evo4Ref.current];
             const allPhases = [phase1Ref.current, phase2Ref.current, phase3Ref.current, phase4Ref.current, phase5Ref.current, phase6Ref.current, phase7Ref.current, titleRef.current];
 
-            // Initial states - everything hidden
-            gsap.set(allImages, { opacity: 0, scale: 0.95 });
-            gsap.set(allPhases, { opacity: 0, y: 30 });
+            // Initial states
+            gsap.set(allImages, { opacity: 0, scale: 0.97 });
+            gsap.set(allPhases, { opacity: 0 });
             gsap.set(flashRef.current, { opacity: 0 });
 
-            // Main timeline - using longer scroll for smoother experience
             const tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: container,
                     start: 'top top',
                     end: 'bottom bottom',
-                    scrub: 2, // Smoother scrub
+                    scrub: 2,
                     onUpdate: (self) => {
-                        // Hide scroll indicator
                         if (self.progress > 0.01 && scrollIndicatorRef.current) {
-                            gsap.to(scrollIndicatorRef.current, { opacity: 0, duration: 0.5 });
+                            gsap.to(scrollIndicatorRef.current, { opacity: 0, duration: 0.3 });
                         }
-                        // Trigger completion
                         if (self.progress > 0.98 && !hasTriggered.current) {
                             hasTriggered.current = true;
                             onComplete();
@@ -70,72 +66,64 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
             });
 
             // ========================================
-            // PHASE 1: BORN INCOMPLETE (0% - 12%)
+            // PHASE 1: BORN INCOMPLETE (0 - 0.11)
             // ========================================
-            tl.to(sketchRef.current, { opacity: 1, scale: 1, duration: 0.04, ease: 'power2.out' }, 0);
-            tl.to(phase1Ref.current, { opacity: 1, y: 0, duration: 0.04, ease: 'power2.out' }, 0.01);
-            // Hold...
-            tl.to(phase1Ref.current, { opacity: 0, y: -20, duration: 0.02, ease: 'power2.in' }, 0.10);
-            tl.to(sketchRef.current, { opacity: 0, scale: 1.02, duration: 0.02, ease: 'power2.in' }, 0.11);
+            tl.to(sketchRef.current, { opacity: 1, scale: 1, duration: 0.04 }, 0);
+            tl.to(phase1Ref.current, { opacity: 1, duration: 0.03 }, 0.02);
+            tl.to(phase1Ref.current, { opacity: 0, duration: 0.02 }, 0.09);
+            tl.to(sketchRef.current, { opacity: 0, duration: 0.02 }, 0.10);
 
             // ========================================
-            // PHASE 2: DRAWN TO SURVIVE (14% - 26%)
+            // PHASE 2: DRAWN TO SURVIVE (0.13 - 0.24)
             // ========================================
-            tl.to(lifeRef.current, { opacity: 1, scale: 1, duration: 0.04, ease: 'power2.out' }, 0.14);
-            tl.to(phase2Ref.current, { opacity: 1, y: 0, duration: 0.04, ease: 'power2.out' }, 0.15);
-            // Hold...
-            tl.to(phase2Ref.current, { opacity: 0, y: -20, duration: 0.02, ease: 'power2.in' }, 0.24);
-            tl.to(lifeRef.current, { opacity: 0, duration: 0.02, ease: 'power2.in' }, 0.25);
+            tl.to(lifeRef.current, { opacity: 1, scale: 1, duration: 0.04 }, 0.13);
+            tl.to(phase2Ref.current, { opacity: 1, duration: 0.03 }, 0.15);
+            tl.to(phase2Ref.current, { opacity: 0, duration: 0.02 }, 0.22);
+            tl.to(lifeRef.current, { opacity: 0, duration: 0.02 }, 0.23);
 
             // ========================================
-            // PHASE 3: SOMETHING CHANGED (28% - 40%)
+            // PHASE 3: SOMETHING CHANGED (0.26 - 0.37)
             // ========================================
-            tl.to(evo1Ref.current, { opacity: 1, scale: 1, duration: 0.04, ease: 'power2.out' }, 0.28);
-            tl.to(phase3Ref.current, { opacity: 1, y: 0, duration: 0.04, ease: 'power2.out' }, 0.29);
-            // Hold...
-            tl.to(phase3Ref.current, { opacity: 0, y: -20, duration: 0.02, ease: 'power2.in' }, 0.38);
-            tl.to(evo1Ref.current, { opacity: 0, duration: 0.02, ease: 'power2.in' }, 0.39);
+            tl.to(evo1Ref.current, { opacity: 1, scale: 1, duration: 0.04 }, 0.26);
+            tl.to(phase3Ref.current, { opacity: 1, duration: 0.03 }, 0.28);
+            tl.to(phase3Ref.current, { opacity: 0, duration: 0.02 }, 0.35);
+            tl.to(evo1Ref.current, { opacity: 0, duration: 0.02 }, 0.36);
 
             // ========================================
-            // PHASE 4: 3D EVOLUTION (42% - 56%)
+            // PHASE 4: VOLUME (0.39 - 0.52)
             // ========================================
-            tl.to(evo2Ref.current, { opacity: 1, scale: 1, duration: 0.03, ease: 'power2.out' }, 0.42);
-            tl.to(phase4Ref.current, { opacity: 1, y: 0, duration: 0.04, ease: 'power2.out' }, 0.43);
-            // Evolution sequence
-            tl.to(evo2Ref.current, { opacity: 0, duration: 0.02 }, 0.48);
-            tl.to(evo3Ref.current, { opacity: 1, scale: 1, duration: 0.02 }, 0.48);
-            tl.to(evo3Ref.current, { opacity: 0, duration: 0.02 }, 0.52);
-            tl.to(evo4Ref.current, { opacity: 1, scale: 1, duration: 0.02 }, 0.52);
-            // Hold with evo4...
-            tl.to(phase4Ref.current, { opacity: 0, y: -20, duration: 0.02, ease: 'power2.in' }, 0.55);
+            tl.to(evo2Ref.current, { opacity: 1, scale: 1, duration: 0.03 }, 0.39);
+            tl.to(phase4Ref.current, { opacity: 1, duration: 0.03 }, 0.41);
+            tl.to(evo2Ref.current, { opacity: 0, duration: 0.02 }, 0.46);
+            tl.to(evo3Ref.current, { opacity: 1, scale: 1, duration: 0.02 }, 0.46);
+            tl.to(phase4Ref.current, { opacity: 0, duration: 0.02 }, 0.50);
+            tl.to(evo3Ref.current, { opacity: 0, duration: 0.02 }, 0.51);
 
             // ========================================
-            // PHASE 5: BETWEEN WORLDS (58% - 70%)
+            // PHASE 5: 3D SPACE (0.54 - 0.65)
             // ========================================
-            tl.to(phase5Ref.current, { opacity: 1, y: 0, duration: 0.04, ease: 'power2.out' }, 0.58);
-            // Hold with evo4 still visible...
-            tl.to(phase5Ref.current, { opacity: 0, y: -20, duration: 0.02, ease: 'power2.in' }, 0.68);
-            tl.to(evo4Ref.current, { opacity: 0, duration: 0.02, ease: 'power2.in' }, 0.69);
+            tl.to(evo4Ref.current, { opacity: 1, scale: 1, duration: 0.03 }, 0.54);
+            tl.to(phase5Ref.current, { opacity: 1, duration: 0.03 }, 0.56);
+            tl.to(phase5Ref.current, { opacity: 0, duration: 0.02 }, 0.63);
 
             // ========================================
-            // PHASE 6: TERRITORY (72% - 82%)
+            // PHASE 6: BETWEEN WORLDS (0.67 - 0.78)
             // ========================================
-            tl.to(phase6Ref.current, { opacity: 1, y: 0, duration: 0.04, ease: 'power2.out' }, 0.72);
-            // Hold...
-            tl.to(phase6Ref.current, { opacity: 0, y: -20, duration: 0.02, ease: 'power2.in' }, 0.81);
+            tl.to(phase6Ref.current, { opacity: 1, duration: 0.03 }, 0.67);
+            tl.to(phase6Ref.current, { opacity: 0, duration: 0.02 }, 0.76);
+            tl.to(evo4Ref.current, { opacity: 0, duration: 0.02 }, 0.77);
 
             // ========================================
-            // PHASE 7: STILL BECOMING (84% - 92%)
+            // PHASE 7: STILL BECOMING (0.80 - 0.90)
             // ========================================
-            tl.to(phase7Ref.current, { opacity: 1, y: 0, duration: 0.04, ease: 'power2.out' }, 0.84);
-            // Hold...
-            tl.to(phase7Ref.current, { opacity: 0, y: -20, duration: 0.02, ease: 'power2.in' }, 0.91);
+            tl.to(phase7Ref.current, { opacity: 1, duration: 0.03 }, 0.80);
+            tl.to(phase7Ref.current, { opacity: 0, duration: 0.02 }, 0.89);
 
             // ========================================
-            // FINALE: KEEL TITLE (93% - 100%)
+            // FINALE (0.92 - 1.0)
             // ========================================
-            tl.to(titleRef.current, { opacity: 1, y: 0, duration: 0.03, ease: 'power2.out' }, 0.93);
-            tl.to(flashRef.current, { opacity: 1, duration: 0.05, ease: 'power2.in' }, 0.97);
+            tl.to(titleRef.current, { opacity: 1, duration: 0.03 }, 0.92);
+            tl.to(flashRef.current, { opacity: 1, duration: 0.06 }, 0.96);
 
         }, containerRef);
 
@@ -143,127 +131,145 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
     }, [onComplete]);
 
     return (
-        <div ref={containerRef} className="relative w-full h-[1400vh] bg-white">
+        <div ref={containerRef} className="relative w-full h-[1600vh] bg-[#fafafa]">
             {/* Fixed Viewport */}
-            <div className="fixed inset-0 flex items-center justify-center overflow-hidden">
+            <div className="fixed inset-0 overflow-hidden">
 
-                {/* Character Images - Always centered */}
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-                    <img ref={sketchRef} src="/story/sketch.png" alt="Keel sketch" className="h-[55vh] w-auto object-contain" />
-                    <img ref={lifeRef} src="/story/life.png" alt="Keel colored" className="absolute h-[55vh] w-auto object-contain" />
-                    <img ref={evo1Ref} src="/story/evo_1.png" alt="Keel evolving" className="absolute h-[55vh] w-auto object-contain" />
-                    <img ref={evo2Ref} src="/story/evo_2.png" alt="Keel 3D step 1" className="absolute h-[55vh] w-auto object-contain" />
-                    <img ref={evo3Ref} src="/story/evo_3.png" alt="Keel 3D step 2" className="absolute h-[55vh] w-auto object-contain" />
-                    <img ref={evo4Ref} src="/story/evo_4.png" alt="Keel 3D final" className="absolute h-[55vh] w-auto object-contain" />
+                {/* === CHARACTER ZONE (Center, protected) === */}
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <img ref={sketchRef} src="/story/sketch.png" alt="Keel sketch" className="h-[60vh] w-auto object-contain" />
+                    <img ref={lifeRef} src="/story/life.png" alt="Keel colored" className="absolute h-[60vh] w-auto object-contain" />
+                    <img ref={evo1Ref} src="/story/evo_1.png" alt="Keel evolving" className="absolute h-[60vh] w-auto object-contain" />
+                    <img ref={evo2Ref} src="/story/evo_2.png" alt="Keel 3D v1" className="absolute h-[60vh] w-auto object-contain" />
+                    <img ref={evo3Ref} src="/story/evo_3.png" alt="Keel 3D v2" className="absolute h-[60vh] w-auto object-contain" />
+                    <img ref={evo4Ref} src="/story/evo_4.png" alt="Keel 3D final" className="absolute h-[60vh] w-auto object-contain" />
                 </div>
 
                 {/* Scroll Indicator */}
-                <div ref={scrollIndicatorRef} className="absolute bottom-16 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 z-30">
-                    <div className="w-[1px] h-12 bg-gradient-to-b from-transparent via-gray-300 to-gray-400 relative overflow-hidden">
-                        <div className="absolute w-full h-6 bg-[#F89AB1] animate-scroll-drop" />
+                <div ref={scrollIndicatorRef} className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-40">
+                    <div className="w-[1px] h-10 bg-gray-300 relative overflow-hidden">
+                        <div className="absolute w-full h-5 bg-[#F89AB1] animate-scroll-drop" />
                     </div>
-                    <span className="text-[9px] uppercase tracking-[0.5em] text-gray-400 font-medium">Scroll</span>
+                    <span className="text-[8px] uppercase tracking-[0.4em] text-gray-400">Scroll</span>
                 </div>
 
-                {/* === PHASE 1: BORN INCOMPLETE === */}
-                <div ref={phase1Ref} className="absolute inset-0 flex items-start justify-start p-12 md:p-16 pt-28 md:pt-32 pointer-events-none z-10">
-                    <div className="max-w-xl">
-                        <p className="text-[10px] uppercase tracking-[0.5em] text-gray-400 mb-4">From Line to Life</p>
-                        <h2 className="font-display text-[7vw] md:text-[5vw] leading-[0.9] text-[#F89AB1] mb-6">
-                            BORN INCOMPLETE
-                        </h2>
-                        <p className="text-base md:text-lg text-gray-500 leading-relaxed font-light max-w-md">
-                            At first, he existed only as lines on paper — sharp, nervous strokes drawn late, when ideas refuse to sleep.
-                        </p>
-                    </div>
-                </div>
-
-                {/* === PHASE 2: DRAWN TO SURVIVE === */}
-                <div ref={phase2Ref} className="absolute inset-0 flex items-end justify-end p-12 md:p-16 pb-28 md:pb-32 pointer-events-none z-10">
-                    <div className="max-w-md text-right">
-                        <p className="text-[10px] uppercase tracking-[0.5em] text-[#7A4A7E] mb-3">Not Cute</p>
-                        <h2 className="font-display text-[6vw] md:text-[4vw] leading-[0.9] text-[#3FAE9B] mb-5">
-                            DRAWN TO SURVIVE
-                        </h2>
-                        <p className="text-base md:text-lg text-gray-500 leading-relaxed font-light">
-                            The torn jeans tell a story of friction. His claws are too long, not decorative, but functional.
-                        </p>
-                    </div>
-                </div>
-
-                {/* === PHASE 3: SOMETHING CHANGED === */}
-                <div ref={phase3Ref} className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-10">
-                    <p className="text-[10px] uppercase tracking-[0.6em] text-gray-400 mb-6">Then</p>
-                    <h2 className="font-display text-[10vw] md:text-[8vw] leading-none text-[#F89AB1] text-center">
-                        SOMETHING
-                    </h2>
-                    <h2 className="font-display text-[10vw] md:text-[8vw] leading-none text-[#3FAE9B] text-center -mt-1">
-                        CHANGED
-                    </h2>
-                </div>
-
-                {/* === PHASE 4: 3D EVOLUTION === */}
-                <div ref={phase4Ref} className="absolute inset-0 pointer-events-none z-10">
-                    {/* Giant BG text */}
-                    <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
-                        <span className="font-display text-[45vw] text-gray-100/80 leading-none select-none">3D</span>
-                    </div>
-                    {/* Content */}
-                    <div className="absolute right-8 md:right-16 top-1/2 -translate-y-1/2 max-w-sm text-right">
-                        <p className="text-[10px] uppercase tracking-[0.4em] text-[#7A4A7E] mb-4">Translated into Volume</p>
-                        <p className="text-xl md:text-2xl text-gray-600 leading-relaxed font-light mb-2">Flat lines gained weight.</p>
-                        <p className="text-xl md:text-2xl text-gray-600 leading-relaxed font-light mb-2">Shadows became fur.</p>
-                        <p className="text-xl md:text-2xl text-gray-600 leading-relaxed font-light">Emotion became anatomy.</p>
-                    </div>
-                </div>
-
-                {/* === PHASE 5: BETWEEN WORLDS === */}
-                <div ref={phase5Ref} className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-10 bg-white/90">
-                    <p className="text-[10px] uppercase tracking-[0.6em] text-gray-400 mb-10">Keel Exists Between</p>
-                    <div className="space-y-3 text-center">
-                        <h3 className="font-display text-[5vw] md:text-[3.5vw] text-[#F89AB1]">ANIMAL & HUMAN</h3>
-                        <h3 className="font-display text-[5vw] md:text-[3.5vw] text-[#3FAE9B]">INSTINCT & THOUGHT</h3>
-                        <h3 className="font-display text-[5vw] md:text-[3.5vw] text-[#7A4A7E]">ART & TECHNOLOGY</h3>
-                    </div>
-                </div>
-
-                {/* === PHASE 6: TERRITORY === */}
-                <div ref={phase6Ref} className="absolute inset-0 flex items-center justify-start p-12 md:p-16 pointer-events-none z-10">
-                    <div className="max-w-xl">
-                        <h2 className="font-display text-[5vw] md:text-[3.5vw] leading-[1.1] text-[#3FAE9B] mb-8">
-                            THIS IS KEEL'S<br />FIRST TERRITORY
-                        </h2>
-                        <div className="space-y-3 text-base md:text-lg text-gray-500 font-light">
-                            <p>A place where he can exist without explanation.</p>
-                            <p>Where motion replaces justification.</p>
-                            <p>Where the journey matters more than the final pose.</p>
+                {/* === PHASE 1: Top bar === */}
+                <div ref={phase1Ref} className="absolute top-0 left-0 right-0 z-20 pointer-events-none">
+                    <div className="bg-gradient-to-b from-white via-white/95 to-transparent pt-24 pb-20 px-8">
+                        <div className="max-w-5xl mx-auto text-center">
+                            <p className="text-[9px] uppercase tracking-[0.6em] text-gray-400 mb-3">From Line to Life</p>
+                            <h2 className="font-display text-[8vw] md:text-[6vw] leading-none text-[#F89AB1]">
+                                BORN INCOMPLETE
+                            </h2>
+                            <p className="mt-4 text-sm md:text-base text-gray-500 font-light max-w-md mx-auto">
+                                At first, he existed only as lines on paper — sharp, nervous strokes drawn late.
+                            </p>
                         </div>
                     </div>
                 </div>
 
-                {/* === PHASE 7: STILL BECOMING === */}
-                <div ref={phase7Ref} className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-10">
-                    <div className="text-center max-w-lg px-8">
-                        <p className="text-lg md:text-xl text-gray-400 font-light italic leading-relaxed mb-8">
-                            "He is not a mascot. He is not a hero. He is not finished."
+                {/* === PHASE 2: Bottom bar === */}
+                <div ref={phase2Ref} className="absolute bottom-0 left-0 right-0 z-20 pointer-events-none">
+                    <div className="bg-gradient-to-t from-white via-white/95 to-transparent pb-16 pt-16 px-8">
+                        <div className="max-w-4xl mx-auto text-center">
+                            <p className="text-[9px] uppercase tracking-[0.5em] text-[#7A4A7E] mb-2">Not Cute</p>
+                            <h2 className="font-display text-[7vw] md:text-[5vw] leading-none text-[#3FAE9B]">
+                                DRAWN TO SURVIVE
+                            </h2>
+                            <p className="mt-3 text-sm text-gray-500 font-light max-w-sm mx-auto">
+                                The torn jeans tell a story of friction. His claws are functional, not decorative.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {/* === PHASE 3: Left side === */}
+                <div ref={phase3Ref} className="absolute left-0 top-0 bottom-0 w-[35%] z-20 pointer-events-none flex items-center">
+                    <div className="bg-gradient-to-r from-white via-white/90 to-transparent pl-8 pr-16 py-12 w-full">
+                        <p className="text-[9px] uppercase tracking-[0.5em] text-gray-400 mb-3">Then</p>
+                        <h2 className="font-display text-[5vw] md:text-[4vw] leading-none text-[#F89AB1] mb-2">
+                            SOMETHING
+                        </h2>
+                        <h2 className="font-display text-[5vw] md:text-[4vw] leading-none text-[#3FAE9B]">
+                            CHANGED
+                        </h2>
+                    </div>
+                </div>
+
+                {/* === PHASE 4: Right side === */}
+                <div ref={phase4Ref} className="absolute right-0 top-0 bottom-0 w-[38%] z-20 pointer-events-none flex items-center justify-end">
+                    <div className="bg-gradient-to-l from-white via-white/90 to-transparent pr-8 pl-16 py-12 text-right">
+                        <p className="text-[9px] uppercase tracking-[0.4em] text-[#7A4A7E] mb-4">Translated into Volume</p>
+                        <p className="text-lg md:text-xl text-gray-600 font-light leading-relaxed">
+                            Flat lines gained weight.
                         </p>
-                        <p className="text-base md:text-lg text-gray-500 leading-relaxed mb-10">
-                            A character in transition — born from a sketch, shaped by digital space, moving forward one frame at a time.
+                        <p className="text-lg md:text-xl text-gray-600 font-light leading-relaxed">
+                            Shadows became fur.
                         </p>
-                        <p className="text-[10px] uppercase tracking-[0.5em] text-[#F89AB1] font-bold">
-                            And like his creator, Keel is still becoming.
+                        <p className="text-lg md:text-xl text-gray-600 font-light leading-relaxed">
+                            Emotion became anatomy.
                         </p>
                     </div>
                 </div>
 
-                {/* === FINAL TITLE === */}
-                <div ref={titleRef} className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-20">
-                    <h1 className="font-display text-[22vw] md:text-[18vw] text-[#F89AB1] leading-none tracking-tighter">KEEL</h1>
-                    <p className="text-[10px] md:text-xs uppercase tracking-[1.5em] text-gray-400 mt-4">Line to Life</p>
+                {/* === PHASE 5: Top bar with 3D context === */}
+                <div ref={phase5Ref} className="absolute top-0 left-0 right-0 z-20 pointer-events-none">
+                    <div className="bg-gradient-to-b from-white via-white/95 to-transparent pt-20 pb-24 px-8">
+                        <div className="max-w-4xl mx-auto flex items-end justify-between">
+                            <div>
+                                <p className="text-[9px] uppercase tracking-[0.5em] text-gray-400 mb-2">Finally</p>
+                                <h2 className="font-display text-[9vw] md:text-[7vw] leading-none text-[#3FAE9B]">
+                                    3D
+                                </h2>
+                            </div>
+                            <p className="text-sm text-gray-500 font-light max-w-xs text-right pb-2">
+                                No longer trapped by the page. His proportions stayed uncomfortable — on purpose.
+                            </p>
+                        </div>
+                    </div>
                 </div>
 
-                {/* Flash Transition */}
-                <div ref={flashRef} className="absolute inset-0 bg-white pointer-events-none z-30" />
+                {/* === PHASE 6: Full overlay (semi-transparent) === */}
+                <div ref={phase6Ref} className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center bg-white/85">
+                    <div className="text-center">
+                        <p className="text-[9px] uppercase tracking-[0.6em] text-gray-400 mb-8">Keel Exists Between</p>
+                        <div className="space-y-1">
+                            <h3 className="font-display text-[5vw] md:text-[3.5vw] text-[#F89AB1]">ANIMAL & HUMAN</h3>
+                            <h3 className="font-display text-[5vw] md:text-[3.5vw] text-[#3FAE9B]">INSTINCT & THOUGHT</h3>
+                            <h3 className="font-display text-[5vw] md:text-[3.5vw] text-[#7A4A7E]">ART & TECHNOLOGY</h3>
+                        </div>
+                    </div>
+                </div>
+
+                {/* === PHASE 7: Bottom manifesto === */}
+                <div ref={phase7Ref} className="absolute bottom-0 left-0 right-0 z-20 pointer-events-none">
+                    <div className="bg-gradient-to-t from-white via-white to-transparent pb-12 pt-20 px-8">
+                        <div className="max-w-2xl mx-auto text-center">
+                            <p className="text-base md:text-lg text-gray-400 font-light italic mb-6">
+                                "He is not a mascot. He is not a hero. He is not finished."
+                            </p>
+                            <p className="text-sm text-gray-500 font-light mb-6">
+                                A character in transition — born from a sketch, shaped by digital space,<br />moving forward one frame at a time.
+                            </p>
+                            <p className="text-[9px] uppercase tracking-[0.5em] text-[#F89AB1] font-semibold">
+                                And like his creator, Keel is still becoming.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {/* === FINALE: Full center === */}
+                <div ref={titleRef} className="absolute inset-0 z-30 pointer-events-none flex flex-col items-center justify-center bg-white">
+                    <h1 className="font-display text-[25vw] md:text-[20vw] text-[#F89AB1] leading-none tracking-tight">
+                        KEEL
+                    </h1>
+                    <p className="text-[9px] md:text-[10px] uppercase tracking-[1.5em] text-gray-400 mt-4">
+                        Line to Life
+                    </p>
+                </div>
+
+                {/* Flash */}
+                <div ref={flashRef} className="absolute inset-0 bg-white pointer-events-none z-40" />
             </div>
         </div>
     );
