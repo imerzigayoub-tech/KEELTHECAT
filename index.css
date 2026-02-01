@@ -43,6 +43,47 @@
   animation: slideLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* 3D Text Extrusion */
+.text-3d-effect {
+  text-shadow:
+    0 1px 0 #d9d9d9,
+    0 2px 0 #d1d1d1,
+    0 3px 0 #c8c8c8,
+    0 4px 0 #bfbfbf,
+    0 5px 0 #b6b6b6,
+    0 6px 0 #adadad,
+    0 7px 0 #a4a4a4,
+    0 8px 0 #9b9b9b,
+    0 0 5px rgba(0, 0, 0, .05),
+    0 1px 3px rgba(0, 0, 0, .2),
+    0 3px 5px rgba(0, 0, 0, .2),
+    0 5px 10px rgba(0, 0, 0, .2);
+}
+
+.text-3d-primary {
+  color: #3FAE9B;
+  text-shadow:
+    0 1px 0 #2a8f7e,
+    0 2px 0 #247d6e,
+    0 3px 0 #1e6b5e,
+    0 4px 0 #18594e,
+    0 5px 0 #12473e,
+    0 6px 0 #0c352e,
+    0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.text-3d-pink {
+  color: #F89AB1;
+  text-shadow:
+    0 1px 0 #e67a93,
+    0 2px 0 #d46a83,
+    0 3px 0 #c25a73,
+    0 4px 0 #b04a63,
+    0 5px 0 #9e3a53,
+    0 6px 0 #8c2a43,
+    0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
 .text-slide-right {
   transform: translateX(100px);
   opacity: 0;
