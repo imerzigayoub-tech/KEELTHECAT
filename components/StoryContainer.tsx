@@ -55,7 +55,7 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                     trigger: container,
                     start: 'top top',
                     end: 'bottom bottom',
-                    scrub: 0.6,
+                    scrub: 1,
                     onUpdate: (self) => {
                         if (self.progress > 0.995 && !hasTriggered.current) {
                             hasTriggered.current = true;
@@ -210,7 +210,7 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
 
                 {/* === SCENE 3: MARQUEE === */}
                 <div ref={sec3Ref} className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden pointer-events-none">
-                    <div className="s3-marquee absolute whitespace-nowrap">
+                    <div className="s3-marquee absolute whitespace-nowrap" style={{ willChange: 'transform' }}>
                         <span className="font-display text-[20vw] opacity-10" style={{ color: COLORS.teal }}>
                             DRAWN TO SURVIVE — NOT CUTE — FUNCTIONAL —
                         </span>
@@ -240,7 +240,7 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                 <div ref={sec5Ref} className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none px-2 md:px-10">
                     <div className="flex items-center justify-between w-full max-w-[90vw]">
                         {/* 3 Left */}
-                        <h2 className="s5-big-3 font-display text-[35vw] leading-none opacity-40 drop-shadow-lg" style={{ color: COLORS.teal }}>3</h2>
+                        <h2 className="s5-big-3 font-display text-[35vw] leading-none opacity-40 drop-shadow-lg" style={{ color: COLORS.teal, willChange: 'transform' }}>3</h2>
 
                         {/* Center Image - Pure, no mixing */}
                         <div className="relative z-20 flex flex-col items-center mx-4 md:mx-10">
@@ -257,7 +257,7 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                         </div>
 
                         {/* D Right */}
-                        <h2 className="s5-big-d font-display text-[35vw] leading-none opacity-40 drop-shadow-lg" style={{ color: COLORS.teal }}>D</h2>
+                        <h2 className="s5-big-d font-display text-[35vw] leading-none opacity-40 drop-shadow-lg" style={{ color: COLORS.teal, willChange: 'transform' }}>D</h2>
                     </div>
                 </div>
 
@@ -273,7 +273,7 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
 
                 {/* === SCENE 7: FINALE (Smooth 3D One Color - Clean) === */}
                 <div ref={sec7Ref} className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none bg-white">
-                    <div className="s7-container flex justify-center items-center gap-1 md:gap-4 font-display text-[22vw] leading-none tracking-tighter perspective-[1000px] drop-shadow-xl" style={{ color: COLORS.teal }}>
+                    <div className="s7-container flex justify-center items-center gap-1 md:gap-4 font-display text-[22vw] leading-none tracking-tighter perspective-[1000px] drop-shadow-xl" style={{ color: COLORS.teal, willChange: 'transform' }}>
                         <span className="s7-l-char block origin-center" style={{ transformStyle: 'preserve-3d' }}>K</span>
                         <span className="s7-l-char block origin-center" style={{ transformStyle: 'preserve-3d' }}>E</span>
                         <span className="s7-l-char block origin-center" style={{ transformStyle: 'preserve-3d' }}>E</span>
