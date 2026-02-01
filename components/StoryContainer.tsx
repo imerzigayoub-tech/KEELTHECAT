@@ -286,8 +286,8 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
 
                 {/* === SCENE 5: 3D GIANT === */}
                 <div ref={sec5Ref} className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none">
-                    <h2 className="s5-big absolute font-display text-[50vw] text-[#3FAE9B]/20 leading-none z-0">3D</h2>
-                    <img src="/story/evo_4.png" alt="3D" className="s5-img relative z-10 h-[45vh] object-contain drop-shadow-2xl" />
+                    <h2 className="s5-big absolute font-display text-[50vw] text-[#3FAE9B]/30 leading-none z-0">3D</h2>
+                    <img src="/story/evo_4.png" alt="3D" className="s5-img relative z-10 h-[45vh] object-contain drop-shadow-2xl mix-blend-multiply" />
                     <div className="s5-dicho absolute bottom-12 flex gap-8 text-[10px] uppercase tracking-widest text-gray-500 z-20">
                         <span>Animal & Human</span>
                         <span>•</span>
@@ -307,11 +307,11 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
 
                 {/* === SCENE 7: FINALE === */}
                 <div ref={sec7Ref} className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none bg-white">
-                    <div className="s7-container flex justify-center items-center gap-2 md:gap-4">
-                        <span className="s7-k font-display text-[20vw] leading-none text-[#F89AB1]">K</span>
-                        <span className="s7-e1 font-display text-[20vw] leading-none text-[#3FAE9B]">E</span>
-                        <span className="s7-e2 font-display text-[20vw] leading-none text-[#7A4A7E]">E</span>
-                        <span className="s7-l font-display text-[20vw] leading-none text-[#F89AB1]">L</span>
+                    <div className="s7-container flex justify-center items-center gap-2 md:gap-4 font-display text-[22vw] leading-none drop-shadow-xl">
+                        <span className="s7-k text-[#F89AB1]">K</span>
+                        <span className="s7-e1 text-[#3FAE9B]">E</span>
+                        <span className="s7-e2 text-[#7A4A7E]">E</span>
+                        <span className="s7-l text-[#F89AB1]">L</span>
                     </div>
                 </div>
 
