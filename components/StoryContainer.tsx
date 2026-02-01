@@ -222,11 +222,11 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                     </div>
                 </div>
 
-                {/* === SCENE 5: 3D GIANT (Wide Split - No Interference) === */}
+                {/* === SCENE 5: 3D GIANT (Wide Split - Clean & Subtle) === */}
                 <div ref={sec5Ref} className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none px-2 md:px-10">
                     <div className="flex items-center justify-between w-full max-w-[90vw]">
                         {/* 3 Left */}
-                        <h2 className="s5-big-3 font-display text-[35vw] text-[#3FAE9B] text-3d-effect leading-none opacity-40">3</h2>
+                        <h2 className="s5-big-3 font-display text-[35vw] text-[#3FAE9B] leading-none opacity-40 drop-shadow-lg">3</h2>
 
                         {/* Center Image - Pure, no mixing */}
                         <div className="relative z-20 flex flex-col items-center mx-4 md:mx-10">
@@ -243,7 +243,7 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                         </div>
 
                         {/* D Right */}
-                        <h2 className="s5-big-d font-display text-[35vw] text-[#3FAE9B] text-3d-effect leading-none opacity-40">D</h2>
+                        <h2 className="s5-big-d font-display text-[35vw] text-[#3FAE9B] leading-none opacity-40 drop-shadow-lg">D</h2>
                     </div>
                 </div>
 
@@ -257,13 +257,13 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                     </div>
                 </div>
 
-                {/* === SCENE 7: FINALE (Smooth 3D One Color) === */}
+                {/* === SCENE 7: FINALE (Smooth 3D One Color - Clean) === */}
                 <div ref={sec7Ref} className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none bg-white">
-                    <div className="s7-container flex justify-center items-center gap-1 md:gap-4 font-display text-[22vw] leading-none text-[#3FAE9B] tracking-tighter perspective-[1000px]">
-                        <span className="s7-l-char block origin-center text-3d-primary" style={{ transformStyle: 'preserve-3d' }}>K</span>
-                        <span className="s7-l-char block origin-center text-3d-primary" style={{ transformStyle: 'preserve-3d' }}>E</span>
-                        <span className="s7-l-char block origin-center text-3d-primary" style={{ transformStyle: 'preserve-3d' }}>E</span>
-                        <span className="s7-l-char block origin-center text-3d-primary" style={{ transformStyle: 'preserve-3d' }}>L</span>
+                    <div className="s7-container flex justify-center items-center gap-1 md:gap-4 font-display text-[22vw] leading-none text-[#3FAE9B] tracking-tighter perspective-[1000px] drop-shadow-xl">
+                        <span className="s7-l-char block origin-center" style={{ transformStyle: 'preserve-3d' }}>K</span>
+                        <span className="s7-l-char block origin-center" style={{ transformStyle: 'preserve-3d' }}>E</span>
+                        <span className="s7-l-char block origin-center" style={{ transformStyle: 'preserve-3d' }}>E</span>
+                        <span className="s7-l-char block origin-center" style={{ transformStyle: 'preserve-3d' }}>L</span>
                     </div>
                 </div>
 
