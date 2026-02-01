@@ -10,6 +10,14 @@ interface StoryContainerProps {
     onComplete: () => void;
 }
 
+// Brand Palette
+const COLORS = {
+    pink: '#F89AB1',
+    teal: '#3FAE9B',
+    purple: '#7A4A7E',
+    grayText: '#4B5563' // gray-600 approx
+};
+
 const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const hasTriggered = useRef(false);
@@ -110,13 +118,13 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
 
             // 3D Text enters from sides (Clean Split)
             tl.fromTo('.s5-big-3',
-                { x: -150, opacity: 0 },
-                { x: 0, opacity: 1, duration: 0.3, ease: enterEase },
+                { x: -200, opacity: 0 },
+                { x: 0, opacity: 1, duration: 0.35, ease: enterEase },
                 'scene5');
 
             tl.fromTo('.s5-big-d',
-                { x: 150, opacity: 0 },
-                { x: 0, opacity: 1, duration: 0.3, ease: enterEase },
+                { x: 200, opacity: 0 },
+                { x: 0, opacity: 1, duration: 0.35, ease: enterEase },
                 'scene5');
 
             // Image - Center
@@ -125,10 +133,10 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                 { opacity: 1, scale: 1, duration: 0.25, ease: enterEase },
                 'scene5+=0.1');
 
-            // Parallax Drift: Text moves slightly
-            tl.to('.s5-big-3', { x: -30, duration: 0.7, ease: driftEase }, 'scene5+=0.3');
-            tl.to('.s5-big-d', { x: 30, duration: 0.7, ease: driftEase }, 'scene5+=0.3');
-            tl.to('.s5-img', { y: -30, duration: 0.7, ease: driftEase }, 'scene5+=0.25');
+            // Parallax Drift: Enhanced depth
+            tl.to('.s5-big-3', { x: -50, duration: 0.7, ease: driftEase }, 'scene5+=0.3');
+            tl.to('.s5-big-d', { x: 50, duration: 0.7, ease: driftEase }, 'scene5+=0.3');
+            tl.to('.s5-img', { y: -40, duration: 0.7, ease: driftEase }, 'scene5+=0.25');
 
             tl.fromTo('.s5-dicho', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2 }, 'scene5+=0.4');
             tl.to(sec5Ref.current, { opacity: 0, duration: 0.15, ease: exitEase }, 'scene5+=0.85');
@@ -152,11 +160,11 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
             // They flip in from 90deg rotation
             tl.fromTo('.s7-l-char',
                 { opacity: 0, rotateX: 90, y: 50 },
-                { opacity: 1, rotateX: 0, y: 0, duration: 0.3, stagger: 0.05, ease: "back.out(2)" },
+                { opacity: 1, rotateX: 0, y: 0, duration: 0.35, stagger: 0.05, ease: "back.out(1.5)" },
                 'scene7+=0.1');
 
-            // Hold Drift - Letters float in 3D
-            tl.to('.s7-container', { scale: 1.15, rotateX: 5, duration: 0.6, ease: driftEase }, 'scene7+=0.4');
+            // Hold Drift - Letters float in 3D + Subtle Rotate
+            tl.to('.s7-container', { scale: 1.1, rotateX: 5, rotateZ: 2, duration: 0.6, ease: driftEase }, 'scene7+=0.4');
 
             tl.to(flashRef.current, { opacity: 1, duration: 0.1, ease: "power1.in" }, 'scene7+=0.9');
 
@@ -173,8 +181,8 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                 {/* === SCENE 1: BORN INCOMPLETE === */}
                 <div ref={sec1Ref} className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none">
                     <div className="s1-container text-center">
-                        <h1 className="s1-word1 font-display text-[15vw] leading-[0.8] text-[#F89AB1]">BORN</h1>
-                        <h1 className="s1-word2 font-display text-[15vw] leading-[0.8] text-[#3FAE9B]">INCOMPLETE</h1>
+                        <h1 className="s1-word1 font-display text-[15vw] leading-[0.8]" style={{ color: COLORS.pink }}>BORN</h1>
+                        <h1 className="s1-word2 font-display text-[15vw] leading-[0.8]" style={{ color: COLORS.teal }}>INCOMPLETE</h1>
                         <p className="text-[10px] uppercase tracking-[0.5em] text-gray-400 mt-6">From Line to Life</p>
                     </div>
                 </div>
@@ -197,7 +205,7 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                 {/* === SCENE 3: MARQUEE === */}
                 <div ref={sec3Ref} className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden pointer-events-none">
                     <div className="s3-marquee absolute whitespace-nowrap">
-                        <span className="font-display text-[20vw] text-[#3FAE9B]/10">
+                        <span className="font-display text-[20vw] opacity-10" style={{ color: COLORS.teal }}>
                             DRAWN TO SURVIVE — NOT CUTE — FUNCTIONAL —
                         </span>
                     </div>
@@ -214,10 +222,10 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                         </div>
                         <div className="s4-desc flex-1">
                             <h2 className="s4-title text-[5vw] font-display leading-[0.9] mb-4">
-                                <span className="text-[#F89AB1]">SOMETHING</span><br />CHANGED
+                                <span style={{ color: COLORS.pink }}>SOMETHING</span><br />CHANGED
                             </h2>
                             <p className="text-lg text-gray-600 font-light">Flat lines gained weight.</p>
-                            <p className="text-lg text-[#3FAE9B] font-light">Shadows became fur.</p>
+                            <p className="text-lg font-light" style={{ color: COLORS.teal }}>Shadows became fur.</p>
                         </div>
                     </div>
                 </div>
@@ -226,7 +234,7 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                 <div ref={sec5Ref} className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none px-2 md:px-10">
                     <div className="flex items-center justify-between w-full max-w-[90vw]">
                         {/* 3 Left */}
-                        <h2 className="s5-big-3 font-display text-[35vw] text-[#3FAE9B] leading-none opacity-40 drop-shadow-lg">3</h2>
+                        <h2 className="s5-big-3 font-display text-[35vw] leading-none opacity-40 drop-shadow-lg" style={{ color: COLORS.teal }}>3</h2>
 
                         {/* Center Image - Pure, no mixing */}
                         <div className="relative z-20 flex flex-col items-center mx-4 md:mx-10">
@@ -243,7 +251,7 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                         </div>
 
                         {/* D Right */}
-                        <h2 className="s5-big-d font-display text-[35vw] text-[#3FAE9B] leading-none opacity-40 drop-shadow-lg">D</h2>
+                        <h2 className="s5-big-d font-display text-[35vw] leading-none opacity-40 drop-shadow-lg" style={{ color: COLORS.teal }}>D</h2>
                     </div>
                 </div>
 
@@ -253,13 +261,13 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                         <p className="s6-line text-2xl md:text-3xl text-gray-700 font-light mb-2">"He is not a mascot."</p>
                         <p className="s6-line text-2xl md:text-3xl text-gray-600 font-light mb-2">"He is not a hero."</p>
                         <p className="s6-line text-2xl md:text-3xl text-gray-500 font-light mb-8">"He is in transition."</p>
-                        <p className="s6-line text-sm uppercase tracking-[0.3em] text-[#F89AB1]">Still Becoming</p>
+                        <p className="s6-line text-sm uppercase tracking-[0.3em]" style={{ color: COLORS.pink }}>Still Becoming</p>
                     </div>
                 </div>
 
                 {/* === SCENE 7: FINALE (Smooth 3D One Color - Clean) === */}
                 <div ref={sec7Ref} className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none bg-white">
-                    <div className="s7-container flex justify-center items-center gap-1 md:gap-4 font-display text-[22vw] leading-none text-[#3FAE9B] tracking-tighter perspective-[1000px] drop-shadow-xl">
+                    <div className="s7-container flex justify-center items-center gap-1 md:gap-4 font-display text-[22vw] leading-none tracking-tighter perspective-[1000px] drop-shadow-xl" style={{ color: COLORS.teal }}>
                         <span className="s7-l-char block origin-center" style={{ transformStyle: 'preserve-3d' }}>K</span>
                         <span className="s7-l-char block origin-center" style={{ transformStyle: 'preserve-3d' }}>E</span>
                         <span className="s7-l-char block origin-center" style={{ transformStyle: 'preserve-3d' }}>E</span>
