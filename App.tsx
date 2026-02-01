@@ -17,7 +17,7 @@ const App: React.FC = () => {
   return (
     <Router>
       <ScrollToTop />
-      <div className="min-h-screen bg-black text-white selection:bg-white selection:text-black">
+      <div className="min-h-screen bg-[#fafafa] text-gray-900 selection:bg-pink-200 selection:text-pink-900">
         <Routes>
           <Route path="/" element={<Home />} />
         </Routes>

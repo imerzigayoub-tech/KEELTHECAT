@@ -185,6 +185,12 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                         <h1 className="s1-word2 font-display text-[15vw] leading-[0.8]" style={{ color: COLORS.teal }}>INCOMPLETE</h1>
                         <p className="text-[10px] uppercase tracking-[0.5em] text-gray-400 mt-6">From Line to Life</p>
                     </div>
+
+                    {/* Scroll Indicator */}
+                    <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 animate-fade-in-up" style={{ animationDelay: '1.5s' }}>
+                        <span className="text-[10px] uppercase tracking-widest text-gray-400">Scroll to Begin</span>
+                        <div className="w-[1px] h-12 bg-gradient-to-b from-transparent via-gray-400 to-transparent animate-bounce-subtle"></div>
+                    </div>
                 </div>
 
                 {/* === SCENE 2: SKETCH === */}
