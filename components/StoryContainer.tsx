@@ -156,10 +156,15 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
             // Enter
             tl.to(sec5Ref.current, { opacity: 1, duration: 0.15, ease: enterEase }, 'scene5');
 
-            // 3D Text enters HUGE from behind
-            tl.fromTo('.s5-big',
-                { opacity: 0, scale: 1.5, rotateX: 20 },
-                { opacity: 1, scale: 1, rotateX: 0, duration: 0.25, ease: enterEase },
+            // 3D Text enters HUGE from sides
+            tl.fromTo('.s5-big-3',
+                { x: -200, opacity: 0, rotateY: 30 },
+                { x: 0, opacity: 1, rotateY: 0, duration: 0.3, ease: enterEase },
+                'scene5');
+
+            tl.fromTo('.s5-big-d',
+                { x: 200, opacity: 0, rotateY: -30 },
+                { x: 0, opacity: 1, rotateY: 0, duration: 0.3, ease: enterEase },
                 'scene5');
 
             // Image enters
@@ -169,7 +174,8 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                 'scene5+=0.1');
 
             // Drift - Parallax (Text moves slower than image)
-            tl.to('.s5-big', { y: -50, duration: 0.6, ease: driftEase }, 'scene5+=0.25');
+            tl.to('.s5-big-3', { x: -30, duration: 0.6, ease: driftEase }, 'scene5+=0.25');
+            tl.to('.s5-big-d', { x: 30, duration: 0.6, ease: driftEase }, 'scene5+=0.25');
             tl.to('.s5-img', { y: -20, rotateY: 5, duration: 0.6, ease: driftEase }, 'scene5+=0.25');
 
             // Dichotomies slide
@@ -285,13 +291,23 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                 </div>
 
                 {/* === SCENE 5: 3D GIANT === */}
-                <div ref={sec5Ref} className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none">
-                    <h2 className="s5-big absolute font-display text-[50vw] text-[#3FAE9B]/30 leading-none z-0">3D</h2>
-                    <img src="/story/evo_4.png" alt="3D" className="s5-img relative z-10 h-[45vh] object-contain drop-shadow-2xl mix-blend-multiply" />
-                    <div className="s5-dicho absolute bottom-12 flex gap-8 text-[10px] uppercase tracking-widest text-gray-500 z-20">
-                        <span>Animal & Human</span>
-                        <span>•</span>
-                        <span>Instinct & Thought</span>
+                <div ref={sec5Ref} className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none px-4 md:px-10">
+                    <div className="flex items-center justify-center w-full max-w-7xl relative">
+                        {/* 3 Left */}
+                        <h2 className="s5-big-3 font-display text-[45vw] text-[#3FAE9B]/30 leading-none -mr-10 md:-mr-20 z-0">3</h2>
+
+                        {/* Center Image */}
+                        <div className="relative z-10 flex flex-col items-center">
+                            <img src="/story/evo_4.png" alt="3D" className="s5-img h-[55vh] object-contain drop-shadow-2xl" />
+                            <div className="s5-dicho mt-6 flex gap-8 text-[10px] uppercase tracking-widest text-gray-400">
+                                <span>Animal & Human</span>
+                                <span>•</span>
+                                <span>Instinct & Thought</span>
+                            </div>
+                        </div>
+
+                        {/* D Right */}
+                        <h2 className="s5-big-d font-display text-[45vw] text-[#3FAE9B]/30 leading-none -ml-10 md:-ml-20 z-0">D</h2>
                     </div>
                 </div>
 
@@ -307,7 +323,7 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
 
                 {/* === SCENE 7: FINALE === */}
                 <div ref={sec7Ref} className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none bg-white">
-                    <div className="s7-container flex justify-center items-center gap-2 md:gap-4 font-display text-[22vw] leading-none drop-shadow-xl">
+                    <div className="s7-container flex justify-center items-center gap-1 md:gap-2 font-display text-[24vw] leading-none tracking-tighter">
                         <span className="s7-k text-[#F89AB1]">K</span>
                         <span className="s7-e1 text-[#3FAE9B]">E</span>
                         <span className="s7-e2 text-[#7A4A7E]">E</span>
