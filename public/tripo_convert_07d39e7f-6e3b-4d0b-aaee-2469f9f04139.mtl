@@ -1,0 +1,16 @@
+# Blender 4.5.0 MTL File: 'None'
+# www.blender.org
+
+newmtl tripo_mat_07d39e7f-6e3b-4d0b-aaee-2469f9f04139
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd tripo_rgb_f8d001d4-eea1-4e1d-ae3b-00407b9e3dd2.jpg
+map_Ns bunnyhumanoid3dmodel_roughness.JPEG
+map_Pr bunnyhumanoid3dmodel_roughness.JPEG
+map_refl bunnyhumanoid3dmodel_metallic.JPEG
+map_Pm bunnyhumanoid3dmodel_metallic.JPEG
+map_Bump -bm 1.000000 tripo_normal_a3bd5e57-3f6d-41bd-b1e1-a8b35e9e51ae.jpg
