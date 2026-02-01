@@ -14,38 +14,23 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const hasTriggered = useRef(false);
 
-    // Image refs
-    const sketchRef = useRef<HTMLImageElement>(null);
-    const lifeRef = useRef<HTMLImageElement>(null);
-    const evo1Ref = useRef<HTMLImageElement>(null);
-    const evo2Ref = useRef<HTMLImageElement>(null);
-    const evo3Ref = useRef<HTMLImageElement>(null);
-    const evo4Ref = useRef<HTMLImageElement>(null);
+    // Section refs
+    const sec1Ref = useRef<HTMLDivElement>(null);
+    const sec2Ref = useRef<HTMLDivElement>(null);
+    const sec3Ref = useRef<HTMLDivElement>(null);
+    const sec4Ref = useRef<HTMLDivElement>(null);
+    const sec5Ref = useRef<HTMLDivElement>(null);
+    const sec6Ref = useRef<HTMLDivElement>(null);
+    const sec7Ref = useRef<HTMLDivElement>(null);
     const flashRef = useRef<HTMLDivElement>(null);
-    const scrollIndicatorRef = useRef<HTMLDivElement>(null);
-
-    // Text refs - separate for clean state management
-    const text1Ref = useRef<HTMLDivElement>(null);
-    const text2Ref = useRef<HTMLDivElement>(null);
-    const text3Ref = useRef<HTMLDivElement>(null);
-    const text4Ref = useRef<HTMLDivElement>(null);
-    const text5Ref = useRef<HTMLDivElement>(null);
-    const text6Ref = useRef<HTMLDivElement>(null);
-    const text7Ref = useRef<HTMLDivElement>(null);
-    const finaleRef = useRef<HTMLDivElement>(null);
 
     useLayoutEffect(() => {
         const ctx = gsap.context(() => {
             const container = containerRef.current;
             if (!container) return;
 
-            // Reset all states properly
-            const images = [sketchRef.current, lifeRef.current, evo1Ref.current, evo2Ref.current, evo3Ref.current, evo4Ref.current];
-            const texts = [text1Ref.current, text2Ref.current, text3Ref.current, text4Ref.current, text5Ref.current, text6Ref.current, text7Ref.current, finaleRef.current];
-
-            // Clear initial states
-            gsap.set(images, { opacity: 0 });
-            gsap.set(texts, { opacity: 0 });
+            // Hide all sections initially
+            gsap.set([sec1Ref.current, sec2Ref.current, sec3Ref.current, sec4Ref.current, sec5Ref.current, sec6Ref.current, sec7Ref.current], { opacity: 0 });
             gsap.set(flashRef.current, { opacity: 0 });
 
             const tl = gsap.timeline({
@@ -53,11 +38,8 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                     trigger: container,
                     start: 'top top',
                     end: 'bottom bottom',
-                    scrub: 1.2,
+                    scrub: 1,
                     onUpdate: (self) => {
-                        if (self.progress > 0.02 && scrollIndicatorRef.current) {
-                            gsap.set(scrollIndicatorRef.current, { opacity: 0 });
-                        }
                         if (self.progress > 0.995 && !hasTriggered.current) {
                             hasTriggered.current = true;
                             onComplete();
@@ -67,100 +49,177 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
             });
 
             // ================================================
-            // PHASE 1: SKETCH (0 - 0.12)
-            // Text: TOP - avoids center character
+            // SECTION 1: "BORN INCOMPLETE" (0 - 0.14)
+            // Huge text intro - cinematic reveal
             // ================================================
-            // IN
-            tl.to(sketchRef.current, { opacity: 1, duration: 0.02 }, 0);
-            tl.to(text1Ref.current, { opacity: 1, duration: 0.02 }, 0.01);
-            tl.fromTo('.p1-title', { y: 40 }, { y: 0, duration: 0.03 }, 0.01);
-            tl.fromTo('.p1-sub', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.02 }, 0.03);
-            // OUT
-            tl.to(text1Ref.current, { opacity: 0, duration: 0.015 }, 0.10);
-            tl.to(sketchRef.current, { opacity: 0, duration: 0.015 }, 0.11);
+            tl.to(sec1Ref.current, { opacity: 1, duration: 0.02 }, 0);
+
+            // Title reveals with scale
+            tl.fromTo('.s1-word1',
+                { y: 200, opacity: 0, scale: 1.5 },
+                { y: 0, opacity: 1, scale: 1, duration: 0.04 },
+                0.01);
+            tl.fromTo('.s1-word2',
+                { y: 200, opacity: 0, scale: 1.5 },
+                { y: 0, opacity: 1, scale: 1, duration: 0.04 },
+                0.03);
+
+            // Subtitle fades in
+            tl.fromTo('.s1-sub',
+                { opacity: 0 },
+                { opacity: 1, duration: 0.02 },
+                0.06);
+
+            // Exit
+            tl.to('.s1-word1', { y: -100, opacity: 0, duration: 0.02 }, 0.11);
+            tl.to('.s1-word2', { y: -100, opacity: 0, duration: 0.02 }, 0.12);
+            tl.to('.s1-sub', { opacity: 0, duration: 0.01 }, 0.12);
+            tl.to(sec1Ref.current, { opacity: 0, duration: 0.01 }, 0.13);
 
             // ================================================
-            // PHASE 2: LIFE (0.13 - 0.25)
-            // Text: BOTTOM LEFT & RIGHT - character stays center
+            // SECTION 2: SKETCH + FLOATING TEXT (0.14 - 0.28)
+            // Image hero with subtle text
             // ================================================
-            tl.to(lifeRef.current, { opacity: 1, duration: 0.02 }, 0.13);
-            tl.to(text2Ref.current, { opacity: 1, duration: 0.02 }, 0.14);
-            tl.fromTo('.p2-left', { x: -60 }, { x: 0, duration: 0.03 }, 0.14);
-            tl.fromTo('.p2-right', { x: 60 }, { x: 0, duration: 0.03 }, 0.15);
-            // OUT
-            tl.to(text2Ref.current, { opacity: 0, duration: 0.015 }, 0.23);
-            tl.to(lifeRef.current, { opacity: 0, duration: 0.015 }, 0.24);
+            tl.to(sec2Ref.current, { opacity: 1, duration: 0.02 }, 0.14);
+
+            // Image parallax in
+            tl.fromTo('.s2-img',
+                { scale: 1.2, opacity: 0 },
+                { scale: 1, opacity: 1, duration: 0.04 },
+                0.14);
+
+            // Floating text appears
+            tl.fromTo('.s2-text',
+                { y: 40, opacity: 0 },
+                { y: 0, opacity: 0.9, duration: 0.03 },
+                0.17);
+
+            // Exit
+            tl.to('.s2-img', { scale: 0.95, opacity: 0, duration: 0.02 }, 0.26);
+            tl.to('.s2-text', { y: -30, opacity: 0, duration: 0.02 }, 0.26);
+            tl.to(sec2Ref.current, { opacity: 0, duration: 0.01 }, 0.27);
 
             // ================================================
-            // PHASE 3: EVO_1 (0.26 - 0.38)
-            // Text: LEFT SIDE
+            // SECTION 3: MARQUEE "DRAWN TO SURVIVE" (0.28 - 0.42)
+            // Horizontal scrolling text
             // ================================================
-            tl.to(evo1Ref.current, { opacity: 1, duration: 0.02 }, 0.26);
-            tl.to(text3Ref.current, { opacity: 1, duration: 0.02 }, 0.27);
-            tl.fromTo('.p3-title', { x: -50 }, { x: 0, duration: 0.04 }, 0.27);
-            tl.fromTo('.p3-bar', { scaleX: 0 }, { scaleX: 1, duration: 0.02 }, 0.30);
-            // OUT
-            tl.to(text3Ref.current, { opacity: 0, duration: 0.015 }, 0.36);
-            tl.to(evo1Ref.current, { opacity: 0, duration: 0.015 }, 0.37);
+            tl.to(sec3Ref.current, { opacity: 1, duration: 0.02 }, 0.28);
+
+            // Marquee moves horizontally
+            tl.fromTo('.s3-marquee',
+                { x: '100%' },
+                { x: '-100%', duration: 0.12 },
+                0.28);
+
+            // Life image fades in center
+            tl.fromTo('.s3-img',
+                { opacity: 0, scale: 0.9 },
+                { opacity: 1, scale: 1, duration: 0.04 },
+                0.30);
+
+            // Small text
+            tl.fromTo('.s3-sub',
+                { opacity: 0 },
+                { opacity: 1, duration: 0.02 },
+                0.34);
+
+            // Exit
+            tl.to('.s3-img', { opacity: 0, duration: 0.02 }, 0.40);
+            tl.to('.s3-sub', { opacity: 0, duration: 0.01 }, 0.40);
+            tl.to(sec3Ref.current, { opacity: 0, duration: 0.01 }, 0.41);
 
             // ================================================
-            // PHASE 4: EVO_2 (0.39 - 0.51)
-            // Text: RIGHT SIDE - poetic lines
+            // SECTION 4: EVO SEQUENCE + TEXT (0.42 - 0.58)
+            // Image morphs through evolutions
             // ================================================
-            tl.to(evo2Ref.current, { opacity: 1, duration: 0.02 }, 0.39);
-            tl.to(text4Ref.current, { opacity: 1, duration: 0.02 }, 0.40);
-            tl.fromTo('.p4-line', { y: 25, opacity: 0 }, { y: 0, opacity: 1, duration: 0.02, stagger: 0.015 }, 0.40);
-            // OUT
-            tl.to(text4Ref.current, { opacity: 0, duration: 0.015 }, 0.49);
-            tl.to(evo2Ref.current, { opacity: 0, duration: 0.015 }, 0.50);
+            tl.to(sec4Ref.current, { opacity: 1, duration: 0.02 }, 0.42);
+
+            // "SOMETHING CHANGED" text
+            tl.fromTo('.s4-title',
+                { clipPath: 'inset(0 100% 0 0)' },
+                { clipPath: 'inset(0 0% 0 0)', duration: 0.04 },
+                0.42);
+
+            // Evo images sequence
+            tl.fromTo('.s4-evo1', { opacity: 0 }, { opacity: 1, duration: 0.02 }, 0.43);
+            tl.to('.s4-evo1', { opacity: 0, duration: 0.01 }, 0.48);
+            tl.fromTo('.s4-evo2', { opacity: 0 }, { opacity: 1, duration: 0.02 }, 0.48);
+            tl.to('.s4-evo2', { opacity: 0, duration: 0.01 }, 0.52);
+            tl.fromTo('.s4-evo3', { opacity: 0 }, { opacity: 1, duration: 0.02 }, 0.52);
+
+            // Poetic lines
+            tl.fromTo('.s4-line',
+                { x: -30, opacity: 0 },
+                { x: 0, opacity: 1, duration: 0.02, stagger: 0.015 },
+                0.46);
+
+            // Exit
+            tl.to('.s4-title', { opacity: 0, duration: 0.01 }, 0.56);
+            tl.to('.s4-evo3', { opacity: 0, duration: 0.01 }, 0.56);
+            tl.to('.s4-line', { opacity: 0, duration: 0.01 }, 0.56);
+            tl.to(sec4Ref.current, { opacity: 0, duration: 0.01 }, 0.57);
 
             // ================================================
-            // PHASE 5: EVO_3 (0.52 - 0.64)
-            // Text: RIGHT SIDE - anatomy focus
+            // SECTION 5: GIANT "3D" + EVO4 (0.58 - 0.74)
+            // Massive rotating typography with final evolution
             // ================================================
-            tl.to(evo3Ref.current, { opacity: 1, duration: 0.02 }, 0.52);
-            tl.to(text5Ref.current, { opacity: 1, duration: 0.02 }, 0.53);
-            tl.fromTo('.p5-line', { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.02, stagger: 0.012 }, 0.53);
-            // OUT
-            tl.to(text5Ref.current, { opacity: 0, duration: 0.015 }, 0.62);
-            tl.to(evo3Ref.current, { opacity: 0, duration: 0.015 }, 0.63);
+            tl.to(sec5Ref.current, { opacity: 1, duration: 0.02 }, 0.58);
+
+            // Evo4 fades in
+            tl.fromTo('.s5-img',
+                { opacity: 0, scale: 0.9 },
+                { opacity: 1, scale: 1, duration: 0.03 },
+                0.58);
+
+            // Giant 3D appears with rotation
+            tl.fromTo('.s5-big',
+                { scale: 3, rotation: -20, opacity: 0 },
+                { scale: 1, rotation: 0, opacity: 0.15, duration: 0.06 },
+                0.59);
+
+            // Dichotomies
+            tl.fromTo('.s5-d1', { x: -100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.025 }, 0.64);
+            tl.fromTo('.s5-d2', { x: 100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.025 }, 0.66);
+            tl.fromTo('.s5-d3', { x: -100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.025 }, 0.68);
+
+            // Exit
+            tl.to('.s5-big', { scale: 0.8, opacity: 0, duration: 0.02 }, 0.72);
+            tl.to('.s5-img', { opacity: 0, duration: 0.01 }, 0.72);
+            tl.to(['.s5-d1', '.s5-d2', '.s5-d3'], { opacity: 0, duration: 0.01 }, 0.72);
+            tl.to(sec5Ref.current, { opacity: 0, duration: 0.01 }, 0.73);
 
             // ================================================
-            // PHASE 6: EVO_4 (0.65 - 0.79)
-            // Text: TOP + BOTTOM - split around character
+            // SECTION 6: MANIFESTO (0.74 - 0.88)
+            // Words flow through like poetry
             // ================================================
-            tl.to(evo4Ref.current, { opacity: 1, duration: 0.02 }, 0.65);
-            tl.to(text6Ref.current, { opacity: 1, duration: 0.02 }, 0.66);
-            tl.fromTo('.p6-top', { y: -30 }, { y: 0, duration: 0.03 }, 0.66);
-            tl.fromTo('.p6-d1', { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.02 }, 0.69);
-            tl.fromTo('.p6-d2', { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.02 }, 0.71);
-            tl.fromTo('.p6-d3', { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.02 }, 0.73);
-            // OUT
-            tl.to(text6Ref.current, { opacity: 0, duration: 0.015 }, 0.77);
-            tl.to(evo4Ref.current, { opacity: 0, duration: 0.015 }, 0.78);
+            tl.to(sec6Ref.current, { opacity: 1, duration: 0.02 }, 0.74);
+
+            tl.fromTo('.s6-q1', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.03 }, 0.75);
+            tl.fromTo('.s6-q2', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.03 }, 0.78);
+            tl.fromTo('.s6-q3', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.03 }, 0.81);
+            tl.fromTo('.s6-final',
+                { opacity: 0, letterSpacing: '0.1em' },
+                { opacity: 1, letterSpacing: '0.6em', color: '#F89AB1', duration: 0.03 },
+                0.84);
+
+            // Exit
+            tl.to(sec6Ref.current, { opacity: 0, y: -30, duration: 0.02 }, 0.87);
 
             // ================================================
-            // PHASE 7: MANIFESTO (0.80 - 0.91)
-            // Text: CENTER on white bg (no character)
+            // SECTION 7: FINALE "KEEL" (0.88 - 1.0)
+            // Letters drop in dramatically
             // ================================================
-            tl.to(text7Ref.current, { opacity: 1, duration: 0.02 }, 0.80);
-            tl.fromTo('.p7-quote', { y: 15, opacity: 0 }, { y: 0, opacity: 1, duration: 0.025 }, 0.81);
-            tl.fromTo('.p7-sub', { opacity: 0 }, { opacity: 1, duration: 0.02 }, 0.84);
-            tl.fromTo('.p7-final', { opacity: 0 }, { opacity: 1, color: '#F89AB1', duration: 0.02 }, 0.87);
-            // OUT
-            tl.to(text7Ref.current, { opacity: 0, duration: 0.015 }, 0.90);
+            tl.to(sec7Ref.current, { opacity: 1, duration: 0.02 }, 0.88);
 
-            // ================================================
-            // FINALE: KEEL (0.92 - 1.0)
-            // ================================================
-            tl.to(finaleRef.current, { opacity: 1, duration: 0.02 }, 0.92);
-            tl.fromTo('.fin-letter',
-                { y: 80, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.025, stagger: 0.01, ease: "back.out(1.2)" },
-                0.93);
-            tl.fromTo('.fin-sub', { opacity: 0 }, { opacity: 1, duration: 0.02 }, 0.97);
+            tl.fromTo('.s7-k', { y: -300, rotation: -30, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.03, ease: "back.out(1.2)" }, 0.89);
+            tl.fromTo('.s7-e1', { y: 300, rotation: 30, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.03, ease: "back.out(1.2)" }, 0.91);
+            tl.fromTo('.s7-e2', { y: -300, rotation: -30, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.03, ease: "back.out(1.2)" }, 0.93);
+            tl.fromTo('.s7-l', { y: 300, rotation: 30, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.03, ease: "back.out(1.2)" }, 0.95);
+
+            tl.fromTo('.s7-sub', { opacity: 0 }, { opacity: 1, duration: 0.02 }, 0.97);
+
             // Flash
-            tl.to(flashRef.current, { opacity: 1, duration: 0.015 }, 0.99);
+            tl.to(flashRef.current, { opacity: 1, duration: 0.02 }, 0.99);
 
         }, containerRef);
 
@@ -168,124 +227,124 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
     }, [onComplete]);
 
     return (
-        <div ref={containerRef} className="relative w-full h-[700vh] bg-[#fafafa]">
+        <div ref={containerRef} className="relative w-full h-[600vh] bg-[#fafafa]">
             {/* Fixed Viewport */}
             <div className="fixed inset-0 overflow-hidden">
 
-                {/* === CHARACTER IMAGES (Always centered) === */}
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-                    <img ref={sketchRef} src="/story/sketch.png" alt="Keel sketch" className="h-[45vh] w-auto object-contain" />
-                    <img ref={lifeRef} src="/story/life.png" alt="Keel colored" className="absolute h-[45vh] w-auto object-contain" />
-                    <img ref={evo1Ref} src="/story/evo_1.png" alt="Keel 3D v1" className="absolute h-[45vh] w-auto object-contain" />
-                    <img ref={evo2Ref} src="/story/evo_2.png" alt="Keel 3D v2" className="absolute h-[45vh] w-auto object-contain" />
-                    <img ref={evo3Ref} src="/story/evo_3.png" alt="Keel 3D v3" className="absolute h-[45vh] w-auto object-contain" />
-                    <img ref={evo4Ref} src="/story/evo_4.png" alt="Keel 3D final" className="absolute h-[45vh] w-auto object-contain" />
-                </div>
-
-                {/* Scroll Indicator */}
-                <div ref={scrollIndicatorRef} className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-50">
-                    <div className="w-[1px] h-8 bg-gray-300 relative overflow-hidden">
-                        <div className="absolute w-full h-4 bg-[#F89AB1] animate-scroll-drop" />
+                {/* === SECTION 1: BORN INCOMPLETE === */}
+                <div ref={sec1Ref} className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#fafafa]">
+                    <div className="text-center overflow-hidden">
+                        <h1 className="s1-word1 font-display text-[20vw] md:text-[15vw] leading-[0.85] text-[#F89AB1]">
+                            BORN
+                        </h1>
+                        <h1 className="s1-word2 font-display text-[20vw] md:text-[15vw] leading-[0.85] text-[#3FAE9B] -mt-2">
+                            INCOMPLETE
+                        </h1>
                     </div>
-                    <span className="text-[7px] uppercase tracking-[0.4em] text-gray-400">Scroll</span>
+                    <p className="s1-sub text-[10px] md:text-xs uppercase tracking-[0.8em] text-gray-400 mt-8">
+                        From Line to Life
+                    </p>
                 </div>
 
-                {/* === TEXT 1: TOP ZONE === */}
-                <div ref={text1Ref} className="absolute top-0 left-0 right-0 z-20 pointer-events-none pt-8 md:pt-12 px-6">
-                    <div className="text-center">
-                        <p className="text-[7px] md:text-[9px] uppercase tracking-[0.7em] text-gray-400 mb-2">From Line to Life</p>
-                        <h2 className="p1-title font-display text-[10vw] md:text-[7vw] leading-[0.9] text-[#F89AB1]">
-                            BORN INCOMPLETE
-                        </h2>
-                        <p className="p1-sub text-xs md:text-sm text-gray-500 font-light mt-3 max-w-xs mx-auto">
-                            Lines on paper — sharp, nervous strokes.
+                {/* === SECTION 2: SKETCH + FLOATING TEXT === */}
+                <div ref={sec2Ref} className="absolute inset-0 z-10 flex items-center justify-center bg-[#fafafa]">
+                    <img
+                        src="/story/sketch.png"
+                        alt="Keel sketch"
+                        className="s2-img h-[55vh] w-auto object-contain"
+                    />
+                    <div className="s2-text absolute bottom-16 left-1/2 -translate-x-1/2 text-center">
+                        <p className="text-sm md:text-base text-gray-500 font-light italic">
+                            "Lines on paper — sharp, nervous strokes"
                         </p>
                     </div>
                 </div>
 
-                {/* === TEXT 2: BOTTOM SPLIT === */}
-                <div ref={text2Ref} className="absolute bottom-0 left-0 right-0 z-20 pointer-events-none pb-8 md:pb-12 px-6">
-                    <div className="flex justify-between items-end max-w-4xl mx-auto">
-                        <div className="p2-left">
-                            <p className="text-[7px] uppercase tracking-[0.4em] text-[#7A4A7E] mb-1">Not Cute</p>
-                            <h2 className="font-display text-[9vw] md:text-[5vw] leading-[0.9] text-[#3FAE9B]">DRAWN TO</h2>
-                        </div>
-                        <div className="p2-right text-right">
-                            <h2 className="font-display text-[9vw] md:text-[5vw] leading-[0.9] text-[#F89AB1]">SURVIVE</h2>
-                            <p className="text-[8px] text-gray-500 mt-1">Functional claws.</p>
-                        </div>
+                {/* === SECTION 3: MARQUEE + LIFE === */}
+                <div ref={sec3Ref} className="absolute inset-0 z-10 flex items-center justify-center bg-[#fafafa] overflow-hidden">
+                    {/* Horizontal Marquee */}
+                    <div className="s3-marquee absolute whitespace-nowrap">
+                        <span className="font-display text-[25vw] md:text-[18vw] text-[#3FAE9B]/20">
+                            DRAWN TO SURVIVE • DRAWN TO SURVIVE • DRAWN TO SURVIVE •
+                        </span>
+                    </div>
+                    {/* Centered Image */}
+                    <img
+                        src="/story/life.png"
+                        alt="Keel colored"
+                        className="s3-img relative z-10 h-[50vh] w-auto object-contain"
+                    />
+                    {/* Small text */}
+                    <p className="s3-sub absolute bottom-12 text-[9px] uppercase tracking-[0.5em] text-[#7A4A7E]">
+                        Not cute. Functional claws.
+                    </p>
+                </div>
+
+                {/* === SECTION 4: EVO SEQUENCE === */}
+                <div ref={sec4Ref} className="absolute inset-0 z-10 flex items-center justify-center bg-[#fafafa]">
+                    {/* Title */}
+                    <h2 className="s4-title absolute top-16 left-8 md:left-16 font-display text-[10vw] md:text-[6vw] leading-none">
+                        <span className="text-[#F89AB1]">SOMETHING</span><br />
+                        <span className="text-[#3FAE9B]">CHANGED</span>
+                    </h2>
+
+                    {/* Evo images stacked */}
+                    <img src="/story/evo_1.png" alt="Evo 1" className="s4-evo1 absolute h-[45vh] object-contain" />
+                    <img src="/story/evo_2.png" alt="Evo 2" className="s4-evo2 absolute h-[45vh] object-contain" />
+                    <img src="/story/evo_3.png" alt="Evo 3" className="s4-evo3 absolute h-[45vh] object-contain" />
+
+                    {/* Poetic lines */}
+                    <div className="absolute right-8 md:right-16 bottom-20 text-right">
+                        <p className="s4-line text-base md:text-lg text-gray-600 font-light">Flat lines gained weight.</p>
+                        <p className="s4-line text-base md:text-lg text-gray-500 font-light mt-1">Shadows became fur.</p>
+                        <p className="s4-line text-base md:text-lg text-[#3FAE9B] font-light mt-1">Emotion became anatomy.</p>
                     </div>
                 </div>
 
-                {/* === TEXT 3: LEFT SIDE === */}
-                <div ref={text3Ref} className="absolute left-0 top-0 bottom-0 z-20 pointer-events-none flex items-center pl-6 md:pl-10">
-                    <div className="max-w-[30vw]">
-                        <p className="text-[7px] uppercase tracking-[0.4em] text-gray-400 mb-2">Then</p>
-                        <h2 className="p3-title font-display text-[8vw] md:text-[5vw] leading-[0.9] text-[#F89AB1]">SOMETHING</h2>
-                        <h2 className="p3-title font-display text-[8vw] md:text-[5vw] leading-[0.9] text-[#3FAE9B]">CHANGED</h2>
-                        <div className="p3-bar mt-3 h-[2px] w-16 bg-gradient-to-r from-[#F89AB1] to-[#3FAE9B] origin-left" />
+                {/* === SECTION 5: 3D GIANT + EVO4 === */}
+                <div ref={sec5Ref} className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#fafafa]">
+                    {/* Giant 3D text behind */}
+                    <h2 className="s5-big absolute font-display text-[60vw] md:text-[45vw] leading-none text-[#3FAE9B]">
+                        3D
+                    </h2>
+
+                    {/* Evo4 image */}
+                    <img
+                        src="/story/evo_4.png"
+                        alt="Keel 3D final"
+                        className="s5-img relative z-10 h-[45vh] object-contain"
+                    />
+
+                    {/* Dichotomies */}
+                    <div className="absolute bottom-16 space-y-1 text-center">
+                        <p className="text-[8px] uppercase tracking-[0.5em] text-gray-400 mb-2">Between Worlds</p>
+                        <p className="s5-d1 font-display text-[4vw] md:text-[2.5vw] text-[#F89AB1]">ANIMAL & HUMAN</p>
+                        <p className="s5-d2 font-display text-[4vw] md:text-[2.5vw] text-[#3FAE9B]">INSTINCT & THOUGHT</p>
+                        <p className="s5-d3 font-display text-[4vw] md:text-[2.5vw] text-[#7A4A7E]">ART & TECHNOLOGY</p>
                     </div>
                 </div>
 
-                {/* === TEXT 4: RIGHT SIDE === */}
-                <div ref={text4Ref} className="absolute right-0 top-0 bottom-0 z-20 pointer-events-none flex items-center justify-end pr-6 md:pr-10">
-                    <div className="text-right max-w-[35vw]">
-                        <p className="p4-line text-[7px] uppercase tracking-[0.4em] text-[#7A4A7E] mb-3">Volume</p>
-                        <p className="p4-line text-base md:text-xl text-gray-600 font-light">Flat lines gained weight.</p>
-                        <p className="p4-line text-base md:text-xl text-gray-500 font-light mt-2">Shadows became fur.</p>
-                    </div>
-                </div>
-
-                {/* === TEXT 5: RIGHT SIDE === */}
-                <div ref={text5Ref} className="absolute right-0 top-0 bottom-0 z-20 pointer-events-none flex items-center justify-end pr-6 md:pr-10">
-                    <div className="text-right max-w-[35vw]">
-                        <p className="p5-line text-base md:text-lg text-gray-600 font-light">Emotion became</p>
-                        <p className="p5-line text-2xl md:text-4xl text-[#3FAE9B] font-display mt-1">ANATOMY</p>
-                        <p className="p5-line text-[9px] text-gray-500 font-light mt-3">
-                            Too much arm, too much ear.
+                {/* === SECTION 6: MANIFESTO === */}
+                <div ref={sec6Ref} className="absolute inset-0 z-10 flex items-center justify-center bg-white">
+                    <div className="max-w-xl text-center px-6">
+                        <p className="s6-q1 text-xl md:text-2xl text-gray-600 font-light">He is not a mascot.</p>
+                        <p className="s6-q2 text-xl md:text-2xl text-gray-500 font-light mt-3">He is not a hero.</p>
+                        <p className="s6-q3 text-xl md:text-2xl text-gray-400 font-light mt-3">He is not finished.</p>
+                        <p className="s6-final text-[10px] uppercase tracking-[0.3em] font-medium text-gray-400 mt-10">
+                            Still becoming
                         </p>
                     </div>
                 </div>
 
-                {/* === TEXT 6: TOP + BOTTOM (around character) === */}
-                <div ref={text6Ref} className="absolute inset-0 z-20 pointer-events-none flex flex-col justify-between py-8 md:py-12 px-6">
-                    {/* Top */}
-                    <div className="p6-top text-center">
-                        <h2 className="font-display text-[18vw] md:text-[12vw] leading-none text-[#3FAE9B]/60">3D</h2>
+                {/* === SECTION 7: FINALE === */}
+                <div ref={sec7Ref} className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-white overflow-hidden">
+                    <div className="flex">
+                        <span className="s7-k font-display text-[22vw] md:text-[18vw] text-[#F89AB1] leading-none">K</span>
+                        <span className="s7-e1 font-display text-[22vw] md:text-[18vw] text-[#3FAE9B] leading-none">E</span>
+                        <span className="s7-e2 font-display text-[22vw] md:text-[18vw] text-[#7A4A7E] leading-none">E</span>
+                        <span className="s7-l font-display text-[22vw] md:text-[18vw] text-[#F89AB1] leading-none">L</span>
                     </div>
-                    {/* Bottom - dichotomies */}
-                    <div className="text-center space-y-1">
-                        <p className="text-[7px] uppercase tracking-[0.5em] text-gray-400 mb-2">Between Worlds</p>
-                        <p className="p6-d1 font-display text-[3.5vw] md:text-[2vw] text-[#F89AB1]">ANIMAL & HUMAN</p>
-                        <p className="p6-d2 font-display text-[3.5vw] md:text-[2vw] text-[#3FAE9B]">INSTINCT & THOUGHT</p>
-                        <p className="p6-d3 font-display text-[3.5vw] md:text-[2vw] text-[#7A4A7E]">ART & TECHNOLOGY</p>
-                    </div>
-                </div>
-
-                {/* === TEXT 7: MANIFESTO (full white bg) === */}
-                <div ref={text7Ref} className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center bg-white px-6">
-                    <div className="max-w-md text-center">
-                        <p className="p7-quote text-sm md:text-base text-gray-600 font-light italic leading-relaxed">
-                            "He is not a mascot.<br />He is not a hero.<br />He is not finished."
-                        </p>
-                        <p className="p7-sub text-[10px] text-gray-500 font-light mt-4">
-                            Born from a sketch, shaped by digital space.
-                        </p>
-                        <p className="p7-final text-[8px] uppercase tracking-[0.4em] font-medium text-gray-400 mt-4">
-                            Keel is still becoming
-                        </p>
-                    </div>
-                </div>
-
-                {/* === FINALE === */}
-                <div ref={finaleRef} className="absolute inset-0 z-30 pointer-events-none flex flex-col items-center justify-center bg-white">
-                    <h1 className="font-display text-[24vw] md:text-[18vw] leading-none tracking-tight">
-                        <span className="fin-letter inline-block text-[#F89AB1]">K</span>
-                        <span className="fin-letter inline-block text-[#3FAE9B]">E</span>
-                        <span className="fin-letter inline-block text-[#7A4A7E]">E</span>
-                        <span className="fin-letter inline-block text-[#F89AB1]">L</span>
-                    </h1>
-                    <p className="fin-sub text-[7px] md:text-[8px] uppercase tracking-[1em] text-gray-400 mt-2">
+                    <p className="s7-sub text-[8px] md:text-[10px] uppercase tracking-[1em] text-gray-400 mt-4">
                         Line to Life
                     </p>
                 </div>
