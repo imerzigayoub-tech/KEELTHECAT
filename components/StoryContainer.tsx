@@ -108,10 +108,15 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
             tl.addLabel('scene5', 4);
             tl.to(sec5Ref.current, { opacity: 1, duration: 0.15, ease: enterEase }, 'scene5');
 
-            // 3D Text enters centered
-            tl.fromTo('.s5-big-3d',
-                { opacity: 0, scale: 0.5, rotateY: 45 },
-                { opacity: 1, scale: 1, rotateY: 0, duration: 0.3, ease: "back.out(1.2)" },
+            // 3D Text enters from sides (Clean Split)
+            tl.fromTo('.s5-big-3',
+                { x: -150, opacity: 0 },
+                { x: 0, opacity: 1, duration: 0.3, ease: enterEase },
+                'scene5');
+
+            tl.fromTo('.s5-big-d',
+                { x: 150, opacity: 0 },
+                { x: 0, opacity: 1, duration: 0.3, ease: enterEase },
                 'scene5');
 
             // Image - Center
@@ -120,8 +125,9 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                 { opacity: 1, scale: 1, duration: 0.25, ease: enterEase },
                 'scene5+=0.1');
 
-            // Parallax Drift: Text vs Image depth
-            tl.to('.s5-big-3d', { rotateY: -10, duration: 0.7, ease: driftEase }, 'scene5+=0.3');
+            // Parallax Drift: Text moves slightly
+            tl.to('.s5-big-3', { x: -30, duration: 0.7, ease: driftEase }, 'scene5+=0.3');
+            tl.to('.s5-big-d', { x: 30, duration: 0.7, ease: driftEase }, 'scene5+=0.3');
             tl.to('.s5-img', { y: -30, duration: 0.7, ease: driftEase }, 'scene5+=0.25');
 
             tl.fromTo('.s5-dicho', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2 }, 'scene5+=0.4');
@@ -216,27 +222,28 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                     </div>
                 </div>
 
-                {/* === SCENE 5: 3D GIANT (Centered - Strict Reference) === */}
-                <div ref={sec5Ref} className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none overflow-hidden">
-                    {/* 3D Text - Background - Teal */}
-                    <div className="absolute inset-0 flex items-center justify-center z-0">
-                        <h2 className="s5-big-3d font-display text-[45vw] text-[#3FAE9B] leading-none opacity-40">
-                            3D
-                        </h2>
-                    </div>
+                {/* === SCENE 5: 3D GIANT (Wide Split - No Interference) === */}
+                <div ref={sec5Ref} className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none px-2 md:px-10">
+                    <div className="flex items-center justify-between w-full max-w-[90vw]">
+                        {/* 3 Left */}
+                        <h2 className="s5-big-3 font-display text-[35vw] text-[#3FAE9B] text-3d-effect leading-none opacity-40">3</h2>
 
-                    {/* Character - Foreground - Centered */}
-                    <div className="relative z-10 flex flex-col items-center">
-                        <img
-                            src="/story/evo_4.png"
-                            alt="3D Character"
-                            className="s5-img h-[60vh] object-contain drop-shadow-2xl mix-blend-multiply"
-                        />
-                        <div className="s5-dicho mt-6 flex gap-8 text-[10px] uppercase tracking-widest text-gray-400">
-                            <span>Animal & Human</span>
-                            <span>•</span>
-                            <span>Instinct & Thought</span>
+                        {/* Center Image - Pure, no mixing */}
+                        <div className="relative z-20 flex flex-col items-center mx-4 md:mx-10">
+                            <img
+                                src="/story/evo_4.png"
+                                alt="3D Character"
+                                className="s5-img h-[55vh] object-contain drop-shadow-2xl"
+                            />
+                            <div className="s5-dicho mt-6 flex gap-8 text-[10px] uppercase tracking-widest text-gray-400">
+                                <span>Animal & Human</span>
+                                <span>•</span>
+                                <span>Instinct & Thought</span>
+                            </div>
                         </div>
+
+                        {/* D Right */}
+                        <h2 className="s5-big-d font-display text-[35vw] text-[#3FAE9B] text-3d-effect leading-none opacity-40">D</h2>
                     </div>
                 </div>
 
@@ -250,17 +257,13 @@ const StoryContainer: React.FC<StoryContainerProps> = ({ onComplete }) => {
                     </div>
                 </div>
 
-                {/* === SCENE 7: FINALE (Multicolor Reference) === */}
+                {/* === SCENE 7: FINALE (Smooth 3D One Color) === */}
                 <div ref={sec7Ref} className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none bg-white">
-                    <div className="s7-container flex justify-center items-center gap-1 md:gap-4 font-display text-[22vw] leading-none tracking-tighter">
-                        {/* K - Pink */}
-                        <span className="s7-l-char block origin-center text-[#F89AB1]">K</span>
-                        {/* E - Teal */}
-                        <span className="s7-l-char block origin-center text-[#3FAE9B]">E</span>
-                        {/* E - Purple */}
-                        <span className="s7-l-char block origin-center text-[#7A4A7E]">E</span>
-                        {/* L - Pink */}
-                        <span className="s7-l-char block origin-center text-[#F89AB1]">L</span>
+                    <div className="s7-container flex justify-center items-center gap-1 md:gap-4 font-display text-[22vw] leading-none text-[#3FAE9B] tracking-tighter perspective-[1000px]">
+                        <span className="s7-l-char block origin-center text-3d-primary" style={{ transformStyle: 'preserve-3d' }}>K</span>
+                        <span className="s7-l-char block origin-center text-3d-primary" style={{ transformStyle: 'preserve-3d' }}>E</span>
+                        <span className="s7-l-char block origin-center text-3d-primary" style={{ transformStyle: 'preserve-3d' }}>E</span>
+                        <span className="s7-l-char block origin-center text-3d-primary" style={{ transformStyle: 'preserve-3d' }}>L</span>
                     </div>
                 </div>
 
